@@ -1,0 +1,21 @@
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 数据
+*.db
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# 临时文件
+*.log
+*.tmp

@@ -1,0 +1,376 @@
+/* ============================================
+   记忆板 - 玻璃拟物风格样式表
+   核心配色：深蓝 #1A2744 / 淡蓝 #7EB8F4 / 淡橙 #FFB366
+   材质：半透明 + 渐变 + 轻微3D阴影 + 边缘高光
+   ============================================ */
+
+/* ---- 全局 ---- */
+QWidget {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 13px;
+    color: #1A2744;
+}
+
+/* ---- 主窗口（透明背景用于玻璃效果）---- */
+#MainWindow {
+    background: transparent;
+}
+
+/* ---- 主容器（玻璃卡片）---- */
+#MainContainer {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(255, 255, 255, 0.92),
+        stop:0.5 rgba(248, 250, 255, 0.95),
+        stop:1 rgba(245, 248, 255, 0.93));
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+}
+
+/* ---- 自定义标题栏 ---- */
+#TitleBar {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1A2744, stop:1 #2C3E6C);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#TitleLabel {
+    font-size: 14px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.95);
+    background: transparent;
+}
+
+#WinBtn, #WinBtnClose {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#WinBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+}
+
+#WinBtnClose:hover {
+    background: rgba(239, 83, 80, 0.7);
+    color: #FFFFFF;
+}
+
+/* ---- 搜索栏 ---- */
+#SearchBar {
+    background: rgba(245, 248, 255, 0.6);
+    border-bottom: 1px solid rgba(200, 210, 230, 0.4);
+}
+
+#SearchInput {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(180, 200, 220, 0.5);
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: #1A2744;
+    min-height: 30px;
+}
+
+#SearchInput:focus {
+    border: 1.5px solid #7EB8F4;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+#SearchInput::placeholder {
+    color: #A0B0C0;
+}
+
+#SettingsBtn {
+    background: rgba(200, 215, 240, 0.35);
+    border: 1px solid rgba(180, 200, 220, 0.25);
+    border-radius: 17px;
+    font-size: 16px;
+    color: #5A7A9A;
+}
+
+#SettingsBtn:hover {
+    background: rgba(126, 184, 244, 0.3);
+    border-color: rgba(126, 184, 244, 0.5);
+}
+
+/* ---- 分类标签 ---- */
+#TabBtn {
+    background: rgba(220, 230, 245, 0.5);
+    border: 1px solid rgba(180, 200, 220, 0.25);
+    border-radius: 14px;
+    padding: 3px 14px;
+    font-size: 12px;
+    color: #5A7A9A;
+    font-weight: 500;
+}
+
+#TabBtn:hover {
+    background: rgba(180, 210, 240, 0.6);
+    color: #1A2744;
+}
+
+#TabBtn:checked {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1A2744, stop:1 #2C3E6C);
+    color: #FFFFFF;
+    border: 1px solid rgba(26, 39, 68, 0.4);
+    font-weight: bold;
+}
+
+/* ---- 滚动区域 ---- */
+#CardScroll {
+    background: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 5px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(180, 200, 220, 0.5);
+    border-radius: 3px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(150, 170, 200, 0.7);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* ---- 卡片（玻璃拟物）---- */
+#CardContainer {
+    background: transparent;
+}
+
+#ClipCard {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(255, 255, 255, 0.9),
+        stop:0.6 rgba(250, 252, 255, 0.92),
+        stop:1 rgba(248, 250, 255, 0.88));
+    border: 1px solid rgba(210, 220, 235, 0.5);
+    border-radius: 12px;
+    /* 高光边缘（顶部亮线）由阴影效果模拟3D */
+}
+
+#ClipCard:hover {
+    background: rgba(235, 242, 255, 0.95);
+    border: 1px solid rgba(126, 184, 244, 0.5);
+}
+
+#ClipCard[pinned="true"] {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 251, 245, 0.95),
+        stop:1 rgba(255, 248, 240, 0.9));
+    border-left: 3px solid #FFB366;
+    border-top: 1px solid rgba(255, 180, 102, 0.35);
+    border-right: 1px solid rgba(255, 180, 102, 0.35);
+    border-bottom: 1px solid rgba(255, 180, 102, 0.35);
+}
+
+#ClipCard[pinned="true"]:hover {
+    background: rgba(255, 243, 230, 0.95);
+}
+
+#ClipCard[favorite="true"] {
+    border-top: 1px solid rgba(255, 180, 102, 0.2);
+    border-right: 1px solid rgba(255, 180, 102, 0.2);
+    border-bottom: 1px solid rgba(255, 180, 102, 0.2);
+}
+
+/* ---- 内容 ---- */
+#ContentLabel {
+    font-size: 13px;
+    color: #1A2744;
+    background: transparent;
+}
+
+#MetaLabel {
+    font-size: 11px;
+    color: #8A9BB0;
+    background: transparent;
+}
+
+#ThumbLabel {
+    background: rgba(240, 243, 250, 0.6);
+    border-radius: 6px;
+    border: 1px solid rgba(200, 210, 225, 0.4);
+}
+
+/* ---- 按钮 ---- */
+#FavBtn, #PinBtn, #DeleteBtn {
+    background: transparent;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    padding: 1px;
+}
+
+#FavBtn:hover {
+    background: rgba(255, 200, 50, 0.2);
+}
+
+#FavBtn[active="true"] {
+    color: #FFB366;
+}
+
+#PinBtn:hover {
+    background: rgba(255, 180, 102, 0.2);
+}
+
+#PinBtn[active="true"] {
+    color: #FF8C33;
+}
+
+#DeleteBtn {
+    color: #B0BEC5;
+    font-weight: bold;
+}
+
+#DeleteBtn:hover {
+    background: rgba(239, 83, 80, 0.15);
+    color: #EF5350;
+}
+
+/* ---- 置顶窗口按钮（右下角）---- */
+#TopButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1A2744, stop:1 #2C3E6C);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    /* 3D阴影 */
+}
+
+#TopButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #23335A, stop:1 #354A7A);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#TopButton[active="true"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FF8C33, stop:1 #FFB366);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- 空状态 ---- */
+#EmptyLabel {
+    font-size: 14px;
+    color: #A0B0C0;
+    margin: 60px 20px;
+    background: transparent;
+}
+
+/* ---- 状态栏 ---- */
+#StatusBar {
+    background: rgba(240, 243, 250, 0.5);
+    border-top: 1px solid rgba(200, 210, 225, 0.3);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    font-size: 11px;
+    color: #8A9BB0;
+}
+
+/* ---- 设置对话框 ---- */
+#SettingsDialog {
+    background: #FFFFFF;
+    border-radius: 14px;
+}
+
+#SettingsTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1A2744;
+    margin-bottom: 8px;
+}
+
+#SettingsLabel {
+    font-size: 13px;
+    color: #5A7A9A;
+    font-weight: bold;
+}
+
+#DayRadio {
+    font-size: 13px;
+    color: #1A2744;
+    spacing: 8px;
+}
+
+#DayRadio::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    border: 2px solid #B0BEC5;
+    background: #FFFFFF;
+}
+
+#DayRadio::indicator:checked {
+    border: 2px solid #7EB8F4;
+    background: qradialgradient(cx:0.5, cy:0.5, radius:0.4,
+        stop:0 #7EB8F4, stop:1 #FFFFFF);
+}
+
+#AutoStartCheck {
+    font-size: 13px;
+    color: #1A2744;
+    spacing: 8px;
+}
+
+#AutoStartCheck::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid #B0BEC5;
+    background: #FFFFFF;
+}
+
+#AutoStartCheck::indicator:checked {
+    border: 2px solid #7EB8F4;
+    background: #7EB8F4;
+}
+
+#SaveBtn {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFB366, stop:1 #FF8C33);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+}
+
+#SaveBtn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFC080, stop:1 #FFA040);
+}
+
+#CancelBtn {
+    background: #ECEFF1;
+    color: #5A7A9A;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 8px;
+}
+
+#CancelBtn:hover {
+    background: #DDE1E4;
+}
